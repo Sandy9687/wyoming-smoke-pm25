@@ -1,0 +1,5 @@
+data/raw/
+.secrets/
+*token*
+__pycache__/
+.ipynb_checkpoints/

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildfire smoke and PM2.5 in Wyoming | Sandip Pantha</title>
+<meta name="description" content="Twenty years of daily PM2.5 at Wyoming air monitors matched with NOAA satellite smoke maps: how often the air gets unhealthy, when, and how much of it is wildfire smoke.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Wildfire smoke and PM2.5 in Wyoming</h1>
+    <div class="subhero-meta"><span>Web map · Air quality</span><span>Python · geopandas · Leaflet</span><span>EPA AirData · NOAA HMS · 2006 to 2025</span></div>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="wrap">
+    <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Wyoming's air is clean on most days, but wildfire smoke can make it unhealthy for weeks at a time. This explorer pairs every daily PM2.5 reading from the state's air monitors since 2006 with the satellite smoke maps NOAA analysts draw each day, so you can see when the air went bad and whether smoke was overhead. Pick a year and a measure, then click a monitor to see every day of its record.</p>
+
+    <div class="dash-controls no-print">
+      <label for="year">Year</label><select id="year"></select>
+      <label for="meas">Measure</label><select id="meas"></select>
+      <label for="site">Monitor</label><select id="site"><option value="">Choose a monitor</option></select>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label" id="l-map">Map</p><div id="map"></div><div id="lg" class="legend"></div></div>
+      <div class="dash-card"><p class="panel-label" id="t-label">Monitors</p><div class="table-scroll" style="max-height:470px;"><table id="tbl" class="data-table" style="width:100%"></table></div></div>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <p class="panel-label" id="cal-label" style="margin:0;">Every day at one monitor</p>
+        <div class="seg no-print"><button data-mode="pm">PM2.5 level</button><button data-mode="smoke">Smoke overhead</button></div>
+      </div>
+      <div id="detail" class="prose" style="font-size:14px;margin-bottom:12px;"></div>
+      <div id="cal"></div>
+      <div class="chart"><div class="readout" id="cal-read"></div></div>
+      <div id="cal-lg" class="legend"></div>
+      <p class="note">Each row is a year and each thin column a day, January to December. Smoke is what NOAA's Hazard Mapping System saw from satellites anywhere in the air above the monitor, so smoke can be overhead while the ground air stays clean.</p>
+    </div>
+
+    <div class="pair">
+      <div class="dash-card"><p class="panel-label">Days with a bad-air reading somewhere in Wyoming</p><div id="c-bad" class="chart"></div><div class="chart"><div class="readout"></div></div>
+        <div class="legend"><span><i style="background:#f47230"></i>Medium or heavy smoke over that monitor</span><span><i style="background:#257de0"></i>Other</span></div>
+        <p class="note">Calendar days when at least one monitor averaged 35.5 µg/m³ or more. Click a bar to pick the year.</p></div>
+      <div class="dash-card"><p class="panel-label">Days with smoke over Wyoming</p><div id="c-smoke" class="chart"></div><div class="chart"><div class="readout"></div></div>
+        <p class="note">Days when medium or heavy smoke covered at least 10% of the state on the satellite smoke map. Click a bar to pick the year.</p></div>
+    </div>
+
+    <div class="map-gallery" style="margin-top:36px;">
+      <div class="map-slot" style="aspect-ratio:2000/1040;border-style:solid;"><img src="outputs/fig_bad_days.webp" alt="Bar chart of monitor-days at or above 35.5 micrograms per cubic meter each year from 2006 to 2025. Most bad days since 2012 had medium or heavy smoke overhead; the highest years are 2020, 2021, 2017 and 2024."></div>
+      <div class="map-slot" style="aspect-ratio:2000/1040;border-style:solid;"><img src="outputs/fig_smoke_share.webp" alt="Stacked bar chart of the average yearly PM2.5 at Wyoming monitors, split into a usual level and an extra from smoke days. The smoke part is largest in 2021, about 2.4 of 5.5 micrograms per cubic meter. All years stay below the 9.0 annual standard."></div>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">What the data shows</div>
+      <p style="margin:0 0 10px;"><b>Bad air is rare in Wyoming, and when it happens it is almost always smoke.</b> Across 85,618 monitor-days at 49 monitors from 2006 to 2025, only 221 reached 35.5 µg/m³, the level EPA calls unhealthy for sensitive groups. Of the 219 with a satellite smoke map, 80% had medium or heavy smoke overhead and 92% had some smoke. They cluster in August (64) and September (54), then October (24). Only 17 bad days came with clear skies, spread across the year, which points to local sources such as winter inversions or dust.</p>
+      <p style="margin:0 0 10px;"><b>Smoke over Wyoming has become far more common.</b> Days with medium or heavy smoke over at least 10% of the state averaged 12 a year in 2006 to 2015 and 40 a year in 2016 to 2025. The trend is about 2.3 more days each year (95% range 1.2 to 3.7; Kendall test p &lt; 0.001). 2021 was the worst year on the satellite record with 86 such days; 2020 had the most calendar days with a bad reading somewhere in the state (20).</p>
+      <p style="margin:0 0 10px;"><b>Smoke days lift the yearly average, but not above the standard.</b> On average, smoke days added about 0.4 µg/m³ to a monitor's yearly average, roughly a tenth of it. In 2021 they added about 2.4 µg/m³, more than 40% of the average across 20 monitors; at Gillette, about 4.2 of 8.6. Only 4 of 396 monitor-years were above the 9.0 annual standard (Lander in 2010 and 2021, Sheridan in 2006 and 2007), and only Lander in 2021 would have been below it without the smoke days. Outside smoke days, the usual level fell from about 4.5 to 5 µg/m³ in the late 2000s to about 3 in recent years, though the set of monitors changed over that time.</p>
+      <p style="margin:0;"><b>The worst days line up with nearby fires.</b> The highest reading in the record, 143.7 µg/m³ at Big Piney on 30 June 2012, came while the <a href="https://earthobservatory.nasa.gov/images/78400/fontenelle-fire-in-wyoming" style="color:var(--teal);">Fontenelle Fire</a> burned in the Wyoming Range west of town (the smoke map for that day is missing; the day before showed medium smoke). Sheridan reached 129.7 on 14 July 2024 under heavy smoke and 85.5 on 6 October 2024, while the <a href="https://inciweb.wildfire.gov/incident-publication/wybhf-elk-fire-2024/elk-fire-update-tuesday-october-8-2024-10-08-2024" style="color:var(--teal);">Elk Fire</a> burned in the Bighorns west of the city. Laramie reached 106.6 on 6 October 2020 under heavy smoke.</p>
+    </div>
+
+    <div class="thesis-box" style="margin-top:20px;">
+      <div class="tb-label">How it works</div>
+      <p style="margin:0;">A Jupyter notebook (<a href="https://github.com/Sandy9687/wyoming-smoke-pm25/blob/main/smoke_pm25.ipynb" style="color:var(--teal);">smoke_pm25.ipynb</a>), split into explained sections, downloads EPA's daily PM2.5 files for 2006 to 2025 and keeps Wyoming's 24-hour values, then reads NOAA's smoke polygons for each of the 7,305 days and checks which plumes lay over each monitor. A smoke day means medium or heavy smoke overhead. The smoke share of a yearly average compares each smoke day with that monitor's usual level for the month on clear days, so it is an estimate. Bad-day cutoffs follow EPA's Air Quality Index for PM2.5: 35.5 µg/m³ is unhealthy for sensitive groups and 55.5 is unhealthy for everyone. These are monitor data, not official attainment decisions.</p>
+    </div>
+
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="https://github.com/Sandy9687/wyoming-smoke-pm25/blob/main/smoke_pm25.ipynb">smoke_pm25.ipynb</a>
+      <a href="app.js">app.js</a>
+      <a href="outputs/monitor_year_summary.csv">Monitor-year summary (CSV)</a>
+      <a href="https://github.com/Sandy9687/wyoming-smoke-pm25">GitHub repository</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
