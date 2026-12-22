@@ -199,6 +199,23 @@
     $('detail').innerHTML = h;
   }
 
+  // ---- latest hour from the AirNow snapshot (written hourly by a GitHub Action; no key in the browser)
+  (function liveNow() {
+    var CAT = { 1: [AQI[0][1], 'Good'], 2: [AQI[1][1], 'Moderate'], 3: [AQI[2][1], 'Unhealthy for sensitive groups'], 4: [AQI[3][1], 'Unhealthy'], 5: [AQI[4][1], 'Very unhealthy'], 6: [AQI[5][1], 'Hazardous'] };
+    fetch('https://raw.githubusercontent.com/Sandy9687/wyoming-smoke-pm25/main/live/latest.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var s = j.sites.slice().sort(function (a, b) { return b.pm25 - a.pm25; });
+        var h = '<p style="margin:0 0 10px">' + s.length + ' monitors reporting · snapshot ' + j.fetched_utc.replace('T', ' ') + ' (UTC)</p><div class="live-grid">';
+        s.forEach(function (x) {
+          var c = CAT[x.category] || ['#f0f1f3', 'Unknown'];
+          h += '<div class="live-item"><i style="background:' + c[0] + '"></i><b>' + x.pm25.toFixed(1) + '</b> µg/m³ <span>' + x.site + ' · ' + c[1] + ' · ' + x.utc.slice(11) + ' UTC</span></div>';
+        });
+        $('live-body').innerHTML = h + '</div>';
+      })
+      .catch(function () { $('live-body').textContent = 'The latest snapshot could not be loaded right now.'; });
+  })();
+
   function select(id) { state.site = id; $('site').value = id || ''; drawAll(); }
   function drawAll() { drawMap(); drawTable(); drawState(); drawDetail(); drawCalendar(); }
 

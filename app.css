@@ -49,4 +49,7 @@
 .seg button{border:0;background:#fff;padding:7px 12px;font:inherit;font-size:13px;color:var(--text-dim);cursor:pointer;}
 .seg button+button{border-left:1px solid var(--line-strong);}
 .seg button.on{background:var(--text);color:#fff;}
-#cal svg{width:100%;height:auto;display:block;}
+#cal svg{width:100%;height:auto;display:block;}.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;}
+.live-item{font-size:13.5px;color:var(--text);}
+.live-item i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;border:1px solid rgba(0,0,0,.12);}
+.live-item span{color:var(--text-faint);font-size:12.5px;margin-left:4px;}

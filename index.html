@@ -30,8 +30,13 @@
   <div class="wrap">
     <p style="font-size:16.5px;max-width:820px;color:var(--text);margin:0 0 22px;">Wyoming's air is clean on most days, but wildfire smoke can make it unhealthy for weeks at a time. This explorer pairs every daily PM2.5 reading from the state's air monitors since 2006 with the satellite smoke maps NOAA analysts draw each day, so you can see when the air went bad and whether smoke was overhead. Pick a year and a measure, then click a monitor to see every day of its record.</p>
 
-    <div class="dash-controls no-print">
-      <label for="year">Year</label><select id="year"></select>
+    <div class="dash-card" id="live" style="margin:0 0 20px;">
+      <p class="panel-label">Right now: latest hourly PM2.5 at Wyoming monitors</p>
+      <div id="live-body" style="font-size:14px;color:var(--text-dim);">Loading the latest AirNow snapshot…</div>
+      <p class="note">From <a href="https://www.airnow.gov/" style="color:var(--teal);">AirNow</a> (U.S. EPA and partners), refreshed every hour by a scheduled job. These are preliminary hourly values, not the verified daily averages used in the rest of this page.</p>
+    </div>
+
+    <div class="dash-controls no-print">      <label for="year">Year</label><select id="year"></select>
       <label for="meas">Measure</label><select id="meas"></select>
       <label for="site">Monitor</label><select id="site"><option value="">Choose a monitor</option></select>
     </div>
