@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-12-23T02:37Z",
+ "fetched_utc": "2026-12-23T10:28Z",
  "note": "Hourly PM2.5 from AirNow (U.S. EPA and partners). Preliminary data, not fully verified.",
  "sites": [
   {
@@ -7,30 +7,30 @@
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 42.82231,
    "lon": -106.36501,
-   "pm25": 3.1,
-   "aqi": 17,
+   "pm25": 2.0,
+   "aqi": 11,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Cheyenne NCore",
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 41.18222,
    "lon": -104.778336,
-   "pm25": 1.6,
-   "aqi": 9,
+   "pm25": 1.1,
+   "aqi": 6,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Cody SLAMS",
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 44.524642,
    "lon": -109.068507,
-   "pm25": 1.9,
-   "aqi": 11,
+   "pm25": 0.3,
+   "aqi": 2,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Gillette SLAMS",
@@ -40,7 +40,7 @@
    "pm25": 0.0,
    "aqi": 0,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Jackson SLAMS",
@@ -50,17 +50,17 @@
    "pm25": 0.0,
    "aqi": 0,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Lander SLAMS",
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 42.842227,
    "lon": -108.735562,
-   "pm25": 0.3,
-   "aqi": 2,
+   "pm25": 2.8,
+   "aqi": 16,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Laramie SLAMS",
@@ -70,17 +70,17 @@
    "pm25": 0.0,
    "aqi": 0,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Pinedale Gaseous",
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 42.8698,
    "lon": -109.8708,
-   "pm25": 0.4,
-   "aqi": 2,
+   "pm25": 3.7,
+   "aqi": 21,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Riverton SLAMS",
@@ -90,7 +90,7 @@
    "pm25": 0.0,
    "aqi": 0,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Rock Springs SLAMS",
@@ -100,17 +100,17 @@
    "pm25": 0.0,
    "aqi": 0,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Sheridan PD",
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 44.815142,
    "lon": -106.955933,
-   "pm25": 3.9,
-   "aqi": 22,
+   "pm25": 3.1,
+   "aqi": 17,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "South Pass",
@@ -120,27 +120,27 @@
    "pm25": 0.0,
    "aqi": 0,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Worland SLAMS",
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 44.00492,
    "lon": -107.95696,
-   "pm25": 0.7,
-   "aqi": 4,
+   "pm25": 0.0,
+   "aqi": 0,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   },
   {
    "site": "Wright Mobile",
    "agency": "Wyoming Department of Environmental Quality",
    "lat": 43.75157,
    "lon": -105.49308,
-   "pm25": 1.4,
+   "pm25": 1.5,
    "aqi": 8,
    "category": 1,
-   "utc": "2026-12-23T02:00"
+   "utc": "2026-12-23T09:00"
   }
  ]
 }
